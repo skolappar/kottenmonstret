@@ -224,7 +224,11 @@
       window.__rostNar(function () {
         if (tur !== S.tur || idx !== S.idx || !S.visaRatt || S.skarm !== "spel") return;
         if (S.idx >= PER_NIVA) nivaKlar();
-        else { S.fel = 0; S.lastFel = null; S.visaRatt = false; kottenByt("glad"); rita(); }
+        else {
+          S.fel = 0; S.lastFel = null; S.visaRatt = false; kottenByt("glad"); rita();
+          /* en ny rad: förra radens regel ska inte stå kvar över den */
+          fragaEl.textContent = "Vad kommer sedan?";
+        }
       });
     }, paus);
   }
